@@ -1,0 +1,58 @@
+package ejemplos;
+
+public class Ejemplo2 {
+	
+	private static String toString(Integer i) {
+		
+		return i.toString();
+	}
+	
+	public static String f(Integer a,Integer b) {// es simple porque en cada iteracion hacemos solo una llamada recursiva, es no final porque cuando se vuelve para atras se va sumando
+		
+		String res=null;
+		while(!(a<5||b<5)) {
+			res=toString(a+b);
+			a=a/2;
+			b=b-2;
+		}
+		res="("+toString(a*b)+")";
+		return res;
+		
+	}
+	
+	public static String fRecFinal(Integer a,Integer b) {
+		String res="";
+		String ba=""; //acumulador!!!!
+		res=fRecFinal(a,b,ba);
+		return res;
+	}
+	
+	private static String fRecFinal(Integer a, Integer b, String ba) {//hay que darle la vuelta para que sea final,c'(e,b)= acumulador-operacion-e
+		String res="";
+		if(a<5||b<5) {
+			ba=toString(a+b);
+			ba=fRecFinal(a/2,b-2,ba);
+		}else {
+			ba=ba+ String.valueOf(a+b);
+			
+		}
+		return ba;
+	}
+
+	public static String fRecNoFinal(Integer a,Integer b) {//c(e,b)=e-operacion-acumulador
+		String res;//String res="";
+		if(a<5||b<5) {
+			res="("+toString(a*b)+")";//String.valueOf(a*b)
+		}else {
+			res=toString(a+b)+fRecNoFinal(a/2, b-2);//String.valueOf(a+b)
+		}
+		return res;
+	}
+	
+	/*
+	 Otra forma: String.format("(%d)",a*b) el d es para enteros, se puede seguir metiendo variables
+	 */
+	
+	
+
+}

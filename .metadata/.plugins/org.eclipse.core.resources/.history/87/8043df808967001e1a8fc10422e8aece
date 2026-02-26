@@ -1,0 +1,69 @@
+package ejercicios;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import ejemplos.Ejemplo2.Tupla;
+
+public class Ejercicio2 {
+	
+	public static List<Integer> fRecNo(Integer a,Integer b) {
+		List<Integer> res;
+		if(a<2 || b<2) {
+			res= new ArrayList<Integer>();
+			res.add(a*b);
+		}else if(a>b) {
+			res=fRecNo(a%b, b-1);
+			res.add(a);
+		}else {
+			res=fRecNo(a-2, b/2);
+			res.add(b);
+		}
+		
+		return res;
+	}
+	
+	public static List<Integer> f(Integer a,Integer b){
+		List<Integer> res= new ArrayList<Integer>();
+		while(!(a<2|| b<2)) {
+			if(a>b) {
+				res.add(0,a);
+				a=a%b;
+				b=b-1;
+			}else {
+				res.add(0,b);
+				a=a-2;
+				b=b/2;
+			}
+		}
+		res.add(0,a*b);
+		return res;
+	}
+	public static List<Integer> fRecu(Integer a,Integer b){
+		List<Integer> res= new ArrayList<Integer>();
+		return fRecu(a,b,res);
+	}
+	
+	private static List<Integer> fRecu(Integer a,Integer b,List<Integer> res){
+		if(a<2 || b<2) {
+			res.add(0,a*b);
+		}else if(a>b) {
+			res.add(0,a);
+			res=fRecu(a%b, b-1,res);
+		}else {
+			res.add(0,b);
+			res=fRecu(a-2, b/2,res);
+		}
+		return res;
+	}
+	
+private static record Tupla(Integer a,Integer b) {
+		
+		public static Tupla of(Integer a,Integer b) {
+			return new Tupla(a,b);//constructor
+		}
+		
+		
+	}
+
+}

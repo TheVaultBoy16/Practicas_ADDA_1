@@ -1,0 +1,67 @@
+package addaRecursion;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class SumaDigitos {
+
+	public static void main(String[] args) {
+		int m = 10;
+        int n = 20;
+        Map<Integer, Integer> resultado = contarDivisores(m, n);
+        System.out.println("Divisores repetidos en el rango de " + m + " a " + n + " son: " + resultado);
+
+	}
+	
+	public static Integer sumaDigitosImperativo(Integer n) {
+		Integer suma=0;
+		Integer resto=0;
+		while(n!=0) {
+			resto=n%10;
+			n=n/10;
+			suma=suma+resto;
+		}
+		return suma;
+	}
+	
+	public static Integer sumaDigitosRecuersivo(Integer n) {
+		Integer suma=0;
+		Integer resto=0;
+		suma=sumaDigitosRecuersivo(n,suma,resto);
+		return suma;
+	}
+	private static Integer sumaDigitosRecuersivo(Integer n,Integer suma,Integer resto) {
+		if(n!=0) {
+			resto=n%10;
+			suma=sumaDigitosRecuersivo(n/10, suma+resto, resto);
+		}
+		return suma;
+		
+		
+	}
+	
+	public static Map<Integer, Integer> contarDivisores(int m, int n) {
+        // Crear un mapa para almacenar el conteo de divisores
+        Map<Integer, Integer> contadorDivisores = new HashMap<>();
+
+        // Iterar a través de los números en el rango de m a n
+        for (int num = m; num <= n; num++) {
+            // Iterar a través de los posibles divisores desde 2 hasta num / 2
+            for (int divisor = 2; divisor <= num / 2; divisor++) {
+                // Si num es divisible por el divisor, incrementar el contador para ese divisor
+                if (num % divisor == 0) {
+                    contadorDivisores.put(divisor, contadorDivisores.getOrDefault(divisor, 0) + 1);
+                }
+            }
+        }
+
+//        // Eliminar los divisores con conteo igual a 1 (no se repiten)
+//        contadorDivisores.entrySet().removeIf(entry -> entry.getValue() == 1);
+
+        return contadorDivisores;
+    }
+	
+	
+}
+
+

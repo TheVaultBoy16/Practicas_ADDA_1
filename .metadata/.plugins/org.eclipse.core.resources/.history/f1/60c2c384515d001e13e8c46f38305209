@@ -1,0 +1,5 @@
+package addaRecursion;
+
+public record Tuple(Long n,Long k) {
+		
+}

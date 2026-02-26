@@ -1,0 +1,14 @@
+package ejemplos;
+
+public class Ejemplo2 {
+	
+	public static String f(Integer a,Integer b) {
+		
+		String res=null;
+		while(!(a<5&&b<5)) {
+			
+		}
+		
+	}
+
+}

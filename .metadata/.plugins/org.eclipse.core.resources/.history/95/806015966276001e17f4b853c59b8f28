@@ -1,0 +1,213 @@
+package addaArboles;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import us.lsi.common.Set2;
+import us.lsi.iterativorecursivos.IterativosyRecursivosSimples;
+import us.lsi.tiposrecursivos.BinaryTree;
+import us.lsi.tiposrecursivos.BinaryTree.BEmpty;
+import us.lsi.tiposrecursivos.BinaryTree.BLeaf;
+import us.lsi.tiposrecursivos.BinaryTree.BTree;
+import us.lsi.tiposrecursivos.Tree;
+import us.lsi.tiposrecursivos.Tree.TEmpty;
+import us.lsi.tiposrecursivos.Tree.TLeaf;
+import us.lsi.tiposrecursivos.Tree.TNary;
+
+public class Arboles {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	//LAS ETIQUETAS SON LOS ELEMENTOS DE DENTRO DE LOS HIJOS DE LOS ARBOLES
+	
+	//tamaño de un arbol binario
+	
+	public static <E> Integer size (BinaryTree<E> tree){
+		
+		return switch(tree) {
+		case BEmpty<E> t->0;
+		case BLeaf<E> t->1;
+		case BTree<E> t->1 +size(t.left())+size(t.right());// caso recursivo
+		};
+		
+	}
+	
+	//tamaño de un arbol normal no binario
+	
+		public static <E> Integer size2 (Tree<E> tree){
+			
+			return switch(tree) {
+			case TEmpty<E> t->0;
+			case TLeaf<E> t->1;
+			case TNary<E> t->1 + t.children().stream().mapToInt(x->size2(x)).sum();// t.children es una lista de hijos, lo ultimo es llamada recuriva hasta alguno de los 2 casos base
+			};
+			
+		}
+		
+		
+
+		
+		// altura de arbol n-ario (n hijos)
+		
+		public static <E> Integer height (Tree<E> tree){
+			
+			return switch(tree) {
+			case TEmpty<E> t->0;
+			case TLeaf<E> t->0;// o esta vacio o no tiene hojas (estamos midiendo la altura)
+			case TNary<E> t->1 + t.children().stream().mapToInt(x->x.height()).max().getAsInt();  
+			};
+			
+		}
+		
+		
+		//copia de arbol binario
+		
+		public static <E> BinaryTree<E> copy (BinaryTree<E> tree){
+			
+			return switch(tree) {
+			case BEmpty<E> t-> BinaryTree.empty();
+			case BLeaf<E> t-> BinaryTree.leaf(t.label());// label es la etiqueta caso base es que la hoja tenga la misma etiqueta
+			case BTree<E> t-> BinaryTree.binary(t.label(), copy(t.left()), copy(t.right()));
+			};
+			
+		}
+		
+		
+		//copia de un arbol normal
+		
+		public static <E> Tree<E> copy2 (Tree<E> tree){
+			
+			return switch(tree) {
+			case TEmpty<E> t->Tree.empty();
+			case TLeaf<E> t->Tree.leaf(t.label());
+			case TNary<E> t->{
+				List<Tree<E>> ch=t.children().stream().map(x->copy2(x)).collect(Collectors.toList());
+				yield Tree.nary(t.label(), ch);// return dentro de switch es el yield, devuelve arbol con etiqueta y lista de hojas
+						}
+			};
+			
+		}
+		
+		// recorrido en postorden(de abajo a arriba pero la raiz lo ultimo) de arbol binario
+		
+		
+		public static <E> List<E> toListPostOrden(BinaryTree<E> tree){
+			
+			return switch(tree) {
+			case BEmpty <E> t-> new ArrayList<>();
+			case BLeaf<E> t->{
+				List<E> r= new ArrayList<>();
+				r.add(t.label());
+				yield r;
+			}
+			
+			case BTree<E> t->{
+				List<E> r=toListPostOrden(t.left());// me voy a la izquierda del todo
+				r.addAll(toListPostOrden(t.right()));//añadir todos los hijos de la derecha
+				r.add(t.label());//añadir etiquetas
+				yield r;// subo 1 profundidad y empiezo otra vez de abajo a arriba
+			}
+			
+			};
+			
+		}
+		
+		
+		// recorrido en postorden(de abajo a arriba pero la raiz lo ultimo) de arbol n-ario
+		
+		public static <E> List<E> toListPostOrden2(Tree<E> tree){
+			
+			return switch(tree) {
+			case TEmpty <E> t-> new ArrayList<>();
+			case TLeaf<E> t->{
+				List<E> r= new ArrayList<>();
+				r.add(t.label());
+				yield r;
+			}
+			
+			case TNary<E> t->{
+				List<E> r=t.children().stream().flatMap(x->toListPostOrden2(x).stream()).collect(Collectors.toList());
+				r.add(t.label());
+				yield r;
+			}
+			
+			};
+			
+		}
+		
+		// ejercicio de palindromos de raiz a hoja no vacia (de arriba a abajo del todo)
+		
+		
+		public static Set<String> palindromas(Tree<Character> tree){
+			
+			Set <String> res=Set2.of();
+			palindromas(tree,"",res);
+			return res;
+			
+		}
+		
+		public static void palindromas(Tree<Character> tree,String camino,Set<String> res){// los caminos son las etiquetas que se van recorriendo no? y ahi se meten las letras no?el string es el acumulador (o secuencia?) de las letras que al final si son palindromas se meten en el conjunto (acum?)
+			
+			switch(tree) {
+			case TEmpty<Character> t:break;
+			case TLeaf<Character> t:
+				Character label=t.label();
+				camino=camino+label;
+				if(IterativosyRecursivosSimples.esPalindromo1(camino))res.add(camino);
+				break;
+					
+			case TNary<Character> t:
+				label=t.label();
+				camino=camino+label;
+				for(Tree<Character> tt: t.children())palindromas(tt,camino,res);
+				break;
+				
+				
+			}
+			
+		}
+		
+		public static Set<String> palindromas2(Tree<Character> tree) {
+			return palindromas2(tree, "");
+		}
+		
+		public static Set<String> palindromas2(Tree<Character> tree, String camino) {
+			return switch(tree) {	
+			case TEmpty<Character> t -> Set2.of();
+			case TLeaf<Character> t -> {
+				Character label = t.label();
+				camino = camino+label;
+				if(IterativosyRecursivosSimples.esPalindromo1(camino)) yield Set2.of(camino);
+				else yield Set2.of();
+			}
+			case TNary<Character> t -> {
+				Character label = t.label();
+				camino = camino+label;
+				Set<String> st = Set2.of();
+				for(Tree<Character> tt: t.children()) {
+					Set<String> st1 = palindromas2(tt,camino);
+					st.addAll(st1);
+				}
+				yield st;
+			}
+			};
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	
+	
+
+}

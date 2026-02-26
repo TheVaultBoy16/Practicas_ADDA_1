@@ -1,0 +1,40 @@
+package ejercicios;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+
+public class Ejercicio1 {
+	
+	public static String ejercicio1 (Integer varA, Integer varB) {//vale creo que lo que hace es ir de a a b de 3 en 3 pero la ultima no la hace
+		UnaryOperator<EnteroCadena> nx = elem ->
+		{
+		return EnteroCadena.of(elem.a()+3,
+						elem.a()%2==0?elem.a()+"*":elem.a()+"!");
+			};
+			return Stream
+					.iterate(EnteroCadena.of(varA,"A"), elem -> elem.a() < varB, nx)//.a() y .s() son para referirse al entero o a la cadena del enterocadena
+ 					.filter(elem -> elem.a()%10 != 0)
+					.map(elem -> elem.s())
+					.collect(Collectors.joining("-"));
+		}
+	
+	public static String ejercicio1It(Integer varA, Integer varB) {
+		List<EnteroCadena> res= new ArrayList<EnteroCadena>();
+		res.add(EnteroCadena.of(null, "A"));
+		while(varA<(varB-3)) {
+			if(varA%2==0) {
+				res.add(EnteroCadena.of(varA, "*"));
+				varA=varA+3;
+			}else {
+				res.add(EnteroCadena.of(varA, "!"));
+				varA=varA+3;
+			}
+		}
+		return res.toString();
+	}
+
+}

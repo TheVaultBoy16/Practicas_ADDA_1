@@ -1,0 +1,11 @@
+package addaRecursion;
+
+public record EnteroCadena(Integer a,String s) {
+
+	public static Object of(Integer varA, String string) {
+
+		return null;
+	}
+			
+	
+}

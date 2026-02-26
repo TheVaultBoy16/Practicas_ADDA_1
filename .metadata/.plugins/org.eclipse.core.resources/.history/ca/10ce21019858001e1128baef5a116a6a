@@ -1,0 +1,30 @@
+package addaRecursion;
+
+import java.util.List;
+
+public class IntercambiarElementosLista {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	private static void intercambia(List<Integer>l,Integer a,Integer b) {
+		
+		Integer posA=l.indexOf(a);
+		Integer posB=l.indexOf(b);
+		l.remove(posA);
+		l.add(posA, b);
+		l.remove(posB);
+		l.add(posB, a);
+	
+	}
+	
+	public static List<Integer> listaCambiada(List<Integer>){
+		
+	}
+
+
+
+}
+

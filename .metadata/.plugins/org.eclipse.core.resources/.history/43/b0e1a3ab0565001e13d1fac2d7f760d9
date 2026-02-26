@@ -1,0 +1,10 @@
+package ejemplos;
+
+public class Ejemplo3 {
+	
+	
+	public static Integer gSinMemoria(Integer a,Integer b) {
+		
+	}
+
+}

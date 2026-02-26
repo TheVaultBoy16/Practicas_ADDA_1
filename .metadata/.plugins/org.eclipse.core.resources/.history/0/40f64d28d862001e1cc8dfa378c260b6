@@ -1,0 +1,31 @@
+package ejemplos;
+
+public class Ejemplo2 {
+	
+	private static String toString(Integer i) {
+		
+		return i.toString();
+	}
+	
+//	public static String f(Integer a,Integer b) {
+//		
+//		String res=null;
+//		while(!(a<5&&b<5)) {
+//			
+//		}
+//		
+//	}
+	
+	
+	
+	public static String fRecNoFinal(Integer a,Integer b) {
+		String res;
+		if(a<5&&b<5) {
+			res=toString(a*b);
+		}else {
+			res=toString(a+b)+fRecNoFinal(a/2, b-2);
+		}
+		return res;
+	}
+
+}

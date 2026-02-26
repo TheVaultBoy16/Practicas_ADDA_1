@@ -1,0 +1,15 @@
+package addaRecursion;
+
+public class Len {
+
+	public static void main(String[] args) {
+		System.out.println(lenP(23));
+	}
+	
+	public static Integer lenP(Integer n) {
+		String l=n.toString();
+		
+		return l.length();
+	}
+
+}

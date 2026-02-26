@@ -1,0 +1,10 @@
+package addaRecursion;
+
+public record Tuple2(Integer n,Integer k) {
+	
+		public static Tuple of(Integer n,Integer k) {
+			return new Tuple (n,k);
+		}
+		
+
+}

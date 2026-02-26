@@ -1,0 +1,11 @@
+package ejemplos;
+
+public class Ejemplo2 {
+	
+	public static String f(Integer a,Integer b) {
+		
+		
+		
+	}
+
+}

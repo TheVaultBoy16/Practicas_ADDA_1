@@ -1,0 +1,31 @@
+package tests;
+
+import java.util.List;
+import java.util.function.Function;
+
+import ejemplos.Ejemplo2;
+import ejercicios.Ejercicio2;
+import us.lsi.common.IntPair;
+import us.lsi.streams.Stream2;
+
+public class TestEjercicio2 {
+
+	public static void main(String[] args) {
+		
+		String file="ficheros/PI1Ej2DatosEntrada.txt";
+		
+		Function<String,IntPair> parseIntPair=s->{
+			String[] v=s.split(",");
+			return IntPair.of(Integer.valueOf(v[0]), Integer.valueOf(v[1]));
+		};
+		
+		Stream2.file(file).map(parseIntPair).forEach(p->{
+			System.out.println("\n Recursivo No Final "+Ejercicio2.fRecNo(p.first(), p.second()));//a y b primer y segundo elemento del par
+			System.out.println("\n Iterativo "+Ejercicio2.f(p.first(), p.second()));
+			System.out.println("\n Recursivo Final "+Ejercicio2.fRecu(p.first(), p.second()));
+			System.out.println("\n Funcional "+Ejercicio2.fFuncional(p.first(), p.second()));
+		});
+
+	}
+
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete 14 resources" deleteContents="false" description="Delete 14 resources" element1="/DatosCompartidos" element10="/ParteComun" element11="/Practicas_21_22" element12="/Practicas_22_23" element13="/Solve" element14="/SolveTest" element2="/EjemplosAlgoritmos" element3="/EjemplosDeGrafos" element4="/EjemplosGeneticos" element5="/EjemplosParteComun" element6="/EjemplosPL" element7="/Geneticos" element8="/Grafos" element9="/Parsers" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="14" stamp="1698854240773"/>
+</session>

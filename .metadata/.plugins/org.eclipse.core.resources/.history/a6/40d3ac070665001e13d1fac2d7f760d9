@@ -1,0 +1,24 @@
+package ejemplos;
+
+import java.math.BigInteger;
+
+public class Ejemplo3 {
+	
+	
+	public static Integer gSinMemoria(Integer a,Integer b) {
+		Integer r=null;
+		if(a<2 || b<2) {
+			r=(a*a)+b;
+		}else {
+			r=gSinMemoria(a/2, b-1)+gSinMemoria(a/3, b-2);
+		}
+		return r;
+	}
+	
+	public static Integer gMemoria(Integer a,Integer b) {
+		
+	}
+	
+	
+
+}

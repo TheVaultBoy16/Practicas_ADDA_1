@@ -1,0 +1,38 @@
+package addaRecursion;
+
+public class SumaDigitos {
+
+	public static void main(String[] args) {
+		System.out.println(sumaDigitoss(3528));
+
+	}
+	
+	public static Integer sumaDigitos(Integer n) {
+		Integer pos=0;
+		Integer divisor=10;
+		Integer suma=0;
+		Integer resto=0;
+		while(pos<n.toString().length()&&n!=0) {
+			resto=n%divisor;
+			pos++;
+			n=n/10;
+			suma=suma+resto;
+		}
+		return suma;
+	}
+	
+	public static Integer sumaDigitoss(Integer n) {
+		Integer divisor=10;
+		Integer suma=0;
+		Integer resto=0;
+		while(n!=0) {
+			resto=n%divisor;
+			n=n/10;
+			suma=suma+resto;
+		}
+		return suma;
+	}
+	
+}
+
+

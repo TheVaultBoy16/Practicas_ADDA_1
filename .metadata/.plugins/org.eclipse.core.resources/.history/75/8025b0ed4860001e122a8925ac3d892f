@@ -1,0 +1,20 @@
+package addaRecursion;
+
+import java.util.Map;
+
+public record EnteroCadena(Integer a,String s) {
+
+	public static EnteroCadena of(Integer varA, String string) {
+		return new EnteroCadena (varA,string);
+	}
+	
+	private Map<Integer,string>  elements;
+	
+	public static EnteroCadena add(Integer varA, String string) {
+		
+		EnteroCadena res=elements.put(varA,string);
+		return res ;
+	}
+			
+	
+}

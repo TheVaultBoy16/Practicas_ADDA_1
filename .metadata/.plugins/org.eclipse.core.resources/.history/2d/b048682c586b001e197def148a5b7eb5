@@ -1,0 +1,188 @@
+package ejercicios;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import us.lsi.common.IntPair;
+import us.lsi.common.Pair;
+import us.lsi.streams.Stream2;
+
+public class Ejercicio3 {
+	
+	public static void main(String[] args) {
+		System.out.println(devuelvePrimeraLinea("ficheros/PI1Ej3DatosEntrada1A.txt"));
+	}
+
+	
+	private static List<String> leerTxtA(String ruta) {
+		List<String> res= new ArrayList<String>();
+		try {
+			List<String> lineas=Files.readAllLines(Paths.get(ruta));
+			for (String linea: lineas) {
+				res.add(linea);
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		return res;
+	}
+	
+	private static List<String> leerTxtB(String ruta) {
+		List<String> res= new ArrayList<String>();
+		try {
+			List<String> lineas=Files.readAllLines(Paths.get(ruta));
+			for (String linea: lineas) {
+				res.add(linea);
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		return res;
+	}
+	
+	public static List<String> intercala(String fileA,String fileB){
+		List<String> res= new ArrayList<String>();
+		Integer ia=0;
+		Integer ja=leerTxtA(fileA).size();
+		Integer ib=0;
+		Integer jb=leerTxtB(fileB).size();
+		Integer cont=0;
+		while(ia<ja||ib<jb) {
+			if(cont%2==0 &&ia<ja) {
+				res.add(leerTxtA(fileA).get(ia));
+				if(ia<ja-1) {
+					res.add(leerTxtA(fileA).get(ia+1));
+				}
+				ia=ia+2;
+			}else if(ib<jb) {
+				res.add(leerTxtB(fileB).get(ib));
+				if(ib<jb-1) {
+					res.add(leerTxtB(fileB).get(ib+1));
+				}
+				ib=ib+2;
+			}
+			cont++;
+		}
+		return res;
+	}
+	
+	public static List<String> intercalaa(String fileA,String fileB){
+		List<String> res= new ArrayList<String>();
+		Integer ia=0;
+		Integer ja=cuentaLineas(fileA);
+		Integer ib=0;
+		Integer jb=cuentaLineas(fileB);
+		Integer cont=0;
+		while(ia<ja||ib<jb) {
+			if(cont%2==0 &&ia<ja) {
+				res.add(devuelveLineas(fileA));
+				if(ia<ja-1) {
+					res.add(devuelveLineas(fileA));
+				}
+				ia=ia+2;
+			}else if(ib<jb) {
+				res.add(devuelveLineas(fileB));
+				if(ib<jb-1) {
+					res.add(devuelveLineas(fileB));
+				}
+				ib=ib+2;
+			}
+			cont++;
+		}
+		return res;
+	}
+	
+	private static Integer cuentaLineas(String file) {
+		
+		Long n= Stream2.file(file).count();
+		
+		return n.intValue();
+	}
+	
+	
+	private static String  devuelveLineas(String file) {
+		
+		Function<String,String> parseStrings=s->{
+			String[] v=s.split("\n");
+			return v[0];
+		};
+		
+		return Stream2.file(file).map(parseStrings).iterator().next();
+	
+	}
+	
+	public static List<String> intercalaRecu(String fileA,String fileB){
+		List<String> res= new ArrayList<String>();
+		Integer ia=0;
+		Integer ja=leerTxtA(fileA).size();
+		Integer ib=0;
+		Integer jb=leerTxtB(fileB).size();
+		Integer cont=0;
+		return intercalaRecu(fileA,fileB,res,ia,ja,ib,jb,cont);
+	}
+	private static List<String> intercalaRecu(String fileA,String fileB,List<String> res,Integer ia,Integer ja,Integer ib,Integer jb,Integer cont){
+		if(ia<ja||ib<jb) {
+			if(cont%2==0 &&ia<ja) {
+				res.add(leerTxtA(fileA).get(ia));
+				if(ia<ja-1) {
+					res.add(leerTxtA(fileA).get(ia+1));
+				}
+				ia=ia+2;
+			}else if(ib<jb) {
+				res.add(leerTxtB(fileB).get(ib));
+				if(ib<jb-1) {
+					res.add(leerTxtB(fileB).get(ib+1));
+				}
+				ib=ib+2;
+			}
+			res=intercalaRecu(fileA,fileB,res, ia, ja, ib, jb, cont+1);
+			
+		}
+		return res;
+	}
+	
+	
+//	public static List<String> intercalaFuncional(String fileA,String fileB) {
+//		Function<String,Tuple2> parseString=s->{
+//			String[] v=s.split(",");
+//			return Tuple2.of(v[0],v[1]);
+//		};
+//		
+//		Stream2.file(fileA).map(parseString).forEach(l->{
+//			
+//		});
+//		
+//		return null;
+//	}
+	
+	private static record Tuple2 (Integer iterador,String palabra) {
+		public static Tuple2 of(Integer iterador,String palabra) {
+			return new Tuple2(iterador,palabra);
+		}
+	}
+	
+//	private static record Tupla (String fileA,String fileB,List<String> res) {
+//		
+//		public static Tupla of(String fileA,String fileB,List<String> res) {
+//			return new Tupla(fileA,fileB,res);//constructor
+//		}
+//		
+//		public static Tupla primero(String fileA,String fileB) {
+//			List<String> res= new ArrayList<String>();
+//			Tupla t=of(fileA,fileB,res);
+//			return t;
+//		}
+//		
+//		public static Tupla siguiente() {
+//			
+//		}
+//		
+//		
+//	}
+}

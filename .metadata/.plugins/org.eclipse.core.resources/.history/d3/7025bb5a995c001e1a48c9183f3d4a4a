@@ -1,0 +1,117 @@
+package addaRecursion;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Stream;
+
+import com.google.common.collect.HashMultiset;
+import com.google.common.collect.Multiset;
+
+public class ContarDivisoresRango {
+	
+	
+    public static void main(String[] args) {
+        System.out.println(contarDivisoresMapa(5, 10));
+    	System.out.println(contarDivisoresTotal(5, 10));
+    	System.out.println(contarDivisoresRecuTotal(5, 10));
+    	
+    }
+    
+    public static Map<Integer, Integer> contarDivisoresMapa(Integer m,Integer n) {
+        Map<Integer, Integer> res = new HashMap<>();
+
+        for (Integer num = m; num <= n; num++) {
+
+            for (Integer divisor = 2; divisor <= num / 2; divisor++) {
+                if (num % divisor == 0) {
+                   res.put(divisor, res.getOrDefault(divisor, 0) + 1);
+                }
+            }
+        }
+
+    	res.entrySet().removeIf(k -> k.getValue() == 1);
+
+        return res;
+    }
+    
+	
+	
+//	public static Integer contarDivisores(Integer m,Integer n) {
+//		Integer res=0;
+//		for (Integer num = m; num <= n; num++) {
+//			for (Integer divisor = 2; divisor <= num / 2; divisor++) {
+//				if (num % divisor == 0) {
+//                    res++;
+//                }
+//			}
+//		}
+//		return res;
+//		
+//	}
+	
+	
+	public static Integer contarDivisoresTotal(Integer m,Integer n) {
+		Integer res=0;
+		Integer num = m;
+		Integer divisor = 2;
+		while(num <= n){
+			while(divisor <= num /2) {
+				if (num % divisor == 0) {
+	                res++;
+	            }
+				divisor++;
+			}
+			num++;
+			divisor=2;
+		}
+		return res;
+	}
+	
+	public static Integer contarDivisoresRecuTotal(Integer m,Integer n) {
+		Integer res=0;
+		Integer num = m;
+		Integer divisor = 2;
+		res=contarDivisoresRecuTotal(m, n,res,num,divisor);
+		return res;
+		
+	}
+	private static Integer contarDivisoresRecuTotal(Integer m,Integer n,Integer res,Integer num,Integer divisor) {
+		if(num<=n) {
+			if(divisor <= num /2) {
+				if (num % divisor == 0) {
+	                res++;
+	            }
+				divisor=contarDivisoresRecuTotal(m, n, res, num, divisor+1);
+			}
+			divisor=contarDivisoresRecuTotal(m, n, res, num+1, 2);
+		}
+		return res;
+	}
+	
+	public static Stream<Long> contarDivisoresStream(Long n){
+		return Stream.iterate(2L, x->x<=(long)Math.sqrt(n),x->x+1).filter(x->n%x==0);
+	}
+	
+	public static Multiset<Long> rr4(Long m1,Long n1){
+		return Stream.iterate(m1, x->x<n1,x->x+1).flatMap(x-> contarDivisoresStream(x)).collect(Collectors2.toMultiSet());
+	}
+	
+//	public static Multiset<Long> contarDivisores(Long m,Long n) {
+//		Multiset<Long> res=new HashMultiset<Long>;
+//		for (Long num = m; num <= n; num++) {
+//
+//            for (Long divisor = 2l; divisor <= num / 2; divisor++) {
+//  
+//                if (num % divisor == 0) {
+//                    res.add(divisor);
+//                }
+//            }
+//        }
+//	}
+	
+
+	
+	
+
+
+}

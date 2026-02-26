@@ -1,0 +1,21 @@
+package ejemplos;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import us.lsi.geometria.Cuadrante;
+import us.lsi.geometria.Punto2D;
+// control+mayus+o se importa del tiri
+public class Ejemplo1 {
+	
+	public static Map<Cuadrante, Double> ejemplo1Funcional (List<Punto2D> ls) {
+		return ls.stream()
+		.collect(Collectors.groupingBy(Punto2D::cuadrante,
+		Collectors.reducing
+		(0., p -> p.x(), (x1, x2) -> x1 + x2)));//dos elementos que voy sumando
+		}
+	
+	
+
+}

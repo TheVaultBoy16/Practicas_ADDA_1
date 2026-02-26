@@ -1,0 +1,29 @@
+package addaRecursion;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class IntercambiarElementosLista {
+
+	public static void main(String[] args) {
+		System.out.println(cambiame(List.of(0,1,2),0, 1));
+
+	}
+	
+	
+	public static void listaCambiada(List<Integer> l,Integer a,Integer b){
+		Collections.swap(l, a, b);
+	}
+	
+	public static List<Integer> cambiame(List<Integer>l,Integer a,Integer b) {
+		List<Integer> res=new ArrayList<Integer>(l);
+		listaCambiada(l, a, b);
+		return res;
+	}
+
+
+
+
+}
+

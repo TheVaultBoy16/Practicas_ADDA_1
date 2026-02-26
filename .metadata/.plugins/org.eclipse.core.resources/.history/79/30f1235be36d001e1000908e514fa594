@@ -1,0 +1,122 @@
+package ejercicios;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import us.lsi.common.IntPair;
+import us.lsi.common.Pair;
+import us.lsi.streams.Stream2;
+
+public class Ejercicio3 {
+	
+	public static void main(String[] args) {
+		System.out.println(ejercicio3Iterativo("ficheros/PI1Ej3DatosEntrada1A.txt","ficheros/PI1Ej3DatosEntrada1B.txt"));
+		System.out.println(ejercicio3RecursivoFinal("ficheros/PI1Ej3DatosEntrada1A.txt","ficheros/PI1Ej3DatosEntrada1B.txt"));
+//		System.out.println(ejercicio3Funcional("ficheros/PI1Ej3DatosEntrada1A.txt","ficheros/PI1Ej3DatosEntrada1B.txt"));
+	}
+	
+	public static List<String> ejercicio3Iterativo(String fileA,String fileB){
+		List<String> res= new ArrayList<String>();
+		Iterator<String> lineasA=Stream2.file(fileA).iterator();
+		Iterator<String> lineasB=Stream2.file(fileB).iterator();
+		Integer cont=0;
+		while(lineasA.hasNext()||lineasB.hasNext()) {
+			if(cont%2==0  && lineasA.hasNext()) {
+				res.add(lineasA.next());
+				if(lineasA.hasNext()) {
+					res.add(lineasA.next());
+				}
+			}else if(lineasB.hasNext()) {
+				res.add(lineasB.next());
+				if(lineasB.hasNext()) {
+					res.add(lineasB.next());
+				}
+			}
+			cont++;
+		}
+		return res;
+	}
+	
+
+	
+	
+	
+	public static List<String> ejercicio3RecursivoFinal(String fileA,String fileB){
+		List<String> res= new ArrayList<String>();
+		Iterator<String> lineasA=Stream2.file(fileA).iterator();
+		Iterator<String> lineasB=Stream2.file(fileB).iterator();
+		Integer cont=0;
+		return ejercicio3RecursivoFinal(res,lineasA,lineasB,cont);
+	}
+	private static List<String> ejercicio3RecursivoFinal(List<String> res,Iterator<String> lineasA,Iterator<String> lineasB,Integer cont){
+		if(lineasA.hasNext()||lineasB.hasNext()) {
+			if(cont%2==0  && lineasA.hasNext()) {
+				res.add(lineasA.next());
+				if(lineasA.hasNext()) {
+					res.add(lineasA.next());
+				}
+			}else if(lineasB.hasNext()) {
+				res.add(lineasB.next());
+				if(lineasB.hasNext()) {
+					res.add(lineasB.next());
+				}
+			}
+			res=ejercicio3RecursivoFinal(res,lineasA,lineasB, cont+1);
+			
+		}
+		return res;
+	}
+	
+//	private static record Tupla (String fileA,String fileB,List<String> res,Integer cont) {
+//		
+//		public static Tupla of(String fileA,String fileB,List<String> res,Integer cont) {
+//			return new Tupla(fileA,fileB,res,cont);
+//		}
+//		
+//		public static Tupla primero(String fileA,String fileB) {
+//			List<String> res= new ArrayList<String>();
+//			Integer cont=0;
+//			return Tupla.of(fileA, fileB, res,cont);
+//		}
+//		
+//		public Tupla siguiente() {
+//			Iterator<String> lineasA=Stream2.file(fileA).iterator();
+//			Iterator<String> lineasB=Stream2.file(fileB).iterator();
+//			Tupla t=null;
+//			if(cont%2==0 &&lineasA.hasNext()) {
+//				res.add(lineasA.next());
+//				if(lineasA.hasNext()) {
+//					res.add(lineasA.next());
+//				}
+//			}else if(lineasB.hasNext()) {
+//				res.add(lineasB.next());
+//				if(lineasB.hasNext()) {
+//					res.add(lineasB.next());
+//				}
+//			}
+//			t=of(fileA, fileB, res,cont+1);
+//			return t;
+//		}
+//		
+//		
+//	}
+//	public static List<String> ejercicio3Funcional(String fileA,String fileB) {
+//		List<String> l= new ArrayList<String>();
+//		
+//		Tupla tu=Stream.iterate(Tupla.primero(fileA,fileB), t->t.siguiente())
+//				.peek(e->System.out.println("\n"+e +"->"))
+//				.filter(t->t.lineasA().hasNext())
+//				.peek(e->System.out.println("\n"+e +"->"))
+//				.findAny().get();
+//		
+//		l.addAll(tu.res());
+//		return l;
+//	}
+}

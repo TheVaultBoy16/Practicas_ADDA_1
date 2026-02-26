@@ -1,0 +1,26 @@
+package addaRecursion;
+
+public class RecursividadNoFinal {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	public static Boolean nMenor(Integer [] [] m,int i,int j,int l) {//el m es la matriz, la l es el lado, la i y a j son los ejes x e y
+		Boolean r=null;// da igual porque siempre se le asigna un valor
+		if(l==2){//matriz 2x2 si l=2, si l fura 1 se asigna r a true
+			r=[i][j]<m[i+1][j+1];// i j es la esquina inferior izquierda de la submatriz
+			
+		}else {
+			r=m[i][j]<n[i+l-1][j+l-1]&&
+					nMenor(m,i,j,l/2)&&//Submatriz 1
+					nMenor(m,i,j+l/2,l/2)&&//Submatriz 2
+					nMenor(m,i+l/2,j,l/2)&&//Submatriz 3
+					nMenor(m,i+l/2,j+l/2,l/2);//Submatriz 4
+		}
+		return r;
+	}
+
+
+}

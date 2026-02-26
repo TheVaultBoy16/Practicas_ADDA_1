@@ -1,0 +1,63 @@
+package ejercicios;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import addaRecursion.Tuple2;
+
+public class Ejercicio4 {
+	
+	public static String g(Integer a,Integer b) {
+		String r=null;
+		if(a<=4) {
+			r=a.toString()+"."+b.toString();		
+		}else if(b<=4) {
+			r=b.toString()+"-"+a.toString();
+		}else {
+			r= g(a/2,b-2)+","+g(a-2,b/2) +","+g(a-1,b-1);
+		}
+		return r;
+	}
+	
+	public static String gMemoria(Integer a,Integer b) {
+		return gMemoria(a, b, new HashMap<>());
+	}
+	
+	public static String gMemoria(Integer a,Integer b,Map<Tuple2,String> m) {
+		String r =null;
+		if(m.containsKey(Tuple2.of(a, b))) {
+			r=m.get(Tuple2.of(a, b));
+		}else if(a<=4) {
+			r=a.toString()+"."+b.toString();
+			m.put(Tuple2.of(a, b), r);
+		}else if(b<=4) {
+			r=b.toString()+"-"+a.toString();
+			m.put(Tuple2.of(a, b), r);
+		}else {
+			r= g(a/2,b-2)+","+g(a-2,b/2) +","+g(a-1,b-1);
+			m.put(Tuple2.of(a, b), r);
+		}
+		return r;
+	}
+	
+	public static String gImperativo(Integer a,Integer b) {
+		String [][] m= {};
+		String r=null;
+		for(int i=0;i<=a;i++) {
+			for(int j=0;j<=b;j++) {
+				if(a<=4) {
+					r=a.toString()+"."+b.toString();
+				}else if(b<=4) {
+					r=b.toString()+"-"+a.toString();
+				}else {
+					r=m[a/2][b-2]+
+					  m[a-2][b/2]+
+					  m[a-1][b-1];
+				}
+				m[i][j]=r;
+			}
+		}
+		return m[a][b];
+	}
+
+}
